@@ -1,0 +1,140 @@
+name: Refresh GitHub Profile Assets
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 3 * * *"
+  push:
+    branches:
+      - main
+    paths:
+      - "README.md"
+      - "scripts/generate_profile_assets.py"
+      - ".github/workflows/profile-assets.yml"
+
+# The generator job only needs read access. The publishing job gets write access
+# only after the SVGs have been generated and uploaded as an artifact.
+permissions:
+  contents: read
+
+concurrency:
+  group: github-profile-assets
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v6
+
+      - name: Generate statistics, streak, language, graph, and achievement SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: python3 scripts/generate_profile_assets.py
+
+      - name: Prepare generated asset folders
+        run: mkdir -p dist profile
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            profile/github-snake.svg
+            profile/github-snake-dark.svg?palette=github-dark
+
+      - name: Generate Pac-Man, Breakout, and Galaga animations
+        uses: abozanona/pacman-contribution-graph@v5.0.0
+        continue-on-error: true
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          games: "pacman,breakout,galaga"
+          hide_month_labels: "false"
+
+      - name: Copy generated arcade images into the profile folder
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p profile
+          for game in pacman breakout galaga; do
+            for suffix in "" "-dark"; do
+              source_file="dist/${game}-contribution-graph${suffix}.svg"
+              destination_file="profile/${game}-contribution-graph${suffix}.svg"
+              if [[ -s "$source_file" ]]; then
+                cp "$source_file" "$destination_file"
+              else
+                echo "No generated file at $source_file; keeping the valid placeholder SVG."
+              fi
+            done
+          done
+
+      - name: Validate that all README images exist
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in \
+            profile/stats.svg \
+            profile/top-languages.svg \
+            profile/streak.svg \
+            profile/contribution-graph.svg \
+            profile/trophies.svg \
+            profile/github-snake.svg \
+            profile/github-snake-dark.svg \
+            profile/pacman-contribution-graph.svg \
+            profile/pacman-contribution-graph-dark.svg \
+            profile/breakout-contribution-graph.svg \
+            profile/breakout-contribution-graph-dark.svg \
+            profile/galaga-contribution-graph.svg \
+            profile/galaga-contribution-graph-dark.svg; do
+            test -s "$file" || { echo "Missing or empty image: $file"; exit 1; }
+          done
+
+      - name: Upload generated profile images
+        uses: actions/upload-artifact@v7
+        with:
+          name: profile-assets
+          path: profile/
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out profile repository
+        uses: actions/checkout@v6
+
+      - name: Download generated profile images
+        uses: actions/download-artifact@v8
+        with:
+          name: profile-assets
+          path: profile/
+
+      - name: Commit updated profile images
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/*.svg
+          if git diff --cached --quiet; then
+            echo "Profile images have not changed."
+            exit 0
+          fi
+          git commit -m "chore: refresh GitHub profile images"
+          git push
