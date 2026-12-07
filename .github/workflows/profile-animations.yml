@@ -1,0 +1,217 @@
+# ============================================================================
+# SAVE AS:  .github/workflows/profile-animations.yml   (NOT the repo root)
+# REPO:     wajahat-ali-mir-dev/wajahat-ali-mir-dev  (must be public)
+# Generates, on a schedule + on demand, and publishes to the `output` branch:
+#   github-snake.svg / github-snake-dark.svg ........ snake game
+#   pacman-contribution-graph(.dark).svg ............ pac-man game
+#   profile-night-green.svg ......................... 3D contribution calendar
+#   streak.svg / activity.svg ....................... self-built streak + activity cards
+#   0-profile-details.svg 1-repos-per-language.svg
+#   2-most-commit-language.svg 3-stats.svg .......... profile summary cards
+# Optional: add a repo secret SUMMARY_GITHUB_TOKEN (classic PAT, scopes: repo, read:user)
+#           if the summary cards come out incomplete with the default token.
+# ============================================================================
+name: Generate Profile Animations
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/profile-animations.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-animations
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare output folder
+        run: mkdir -p dist
+
+      # ---- Games / animations -------------------------------------------------
+      - name: Snake (light + dark)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Pac-Man contribution graph
+        continue-on-error: true
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+
+      - name: 3D contribution calendar
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@0.7.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Collect 3D SVGs
+        continue-on-error: true
+        run: cp profile-3d-contrib/*.svg dist/
+
+      # ---- Stats cards (self-generated, no third-party servers) ---------------
+      - name: Profile summary cards
+        continue-on-error: true
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: ${{ github.event.repository.default_branch }}
+
+      - name: Collect summary cards
+        continue-on-error: true
+        run: cp profile-summary-card-output/github_dark/*.svg dist/
+
+      - name: Streak + activity cards
+        continue-on-error: true
+        env:
+          LOGIN: ${{ github.repository_owner }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OUT: dist
+        run: |
+          python3 - <<'PYEOF'
+          import os, sys, json, datetime as dt, urllib.request
+
+          LOGIN = os.environ["LOGIN"]
+          TOKEN = os.environ["TOKEN"]
+          OUT = os.environ.get("OUT", "dist")
+          os.makedirs(OUT, exist_ok=True)
+
+          QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+          req = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({"query": QUERY, "variables": {"login": LOGIN}}).encode(),
+              headers={"Authorization": "bearer " + TOKEN, "Content-Type": "application/json", "User-Agent": "profile-cards"},
+          )
+          with urllib.request.urlopen(req, timeout=60) as r:
+              payload = json.loads(r.read())
+          if "errors" in payload or not payload.get("data", {}).get("user"):
+              print("GraphQL error:", payload.get("errors") or payload)
+              sys.exit(1)
+
+          cal = payload["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+          weeks = [w["contributionDays"] for w in cal["weeks"] if w["contributionDays"]]
+          days = sorted((dt.date.fromisoformat(d["date"]), d["contributionCount"]) for w in weeks for d in w)
+          total = cal["totalContributions"]
+
+          # ---- streaks ----
+          longest = run = 0
+          for _, c in days:
+              run = run + 1 if c > 0 else 0
+              longest = max(longest, run)
+          i = len(days) - 1
+          if i >= 0 and days[i][1] == 0:
+              i -= 1  # today has no contributions yet; streak is still alive
+          current = 0
+          while i >= 0 and days[i][1] > 0:
+              current += 1
+              i -= 1
+          active_days = sum(1 for _, c in days if c > 0)
+          best_day = max((c for _, c in days), default=0)
+
+          BG, BORDER, GREEN, TEXT, MUTED = "#0D1117", "#30363d", "#00FFA6", "#E6EDF3", "#8B949E"
+          FONT = "'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif"
+
+
+          def fade(delay):
+              return f'<animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="{delay}s" fill="freeze"/>'
+
+
+          # ---------------- streak.svg ----------------
+          frac = 1.0 if longest == 0 else min(current / longest, 1.0)
+          C = 301.6
+          offset = round(C * (1 - frac), 1)
+          streak_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="GitHub contribution streak for {LOGIN}">
+          <title>GitHub contribution streak for {LOGIN}</title>
+          <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{GREEN}"/><stop offset="1" stop-color="#00B4FF"/></linearGradient></defs>
+          <rect x="1" y="1" width="838" height="208" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
+          <text x="420" y="34" text-anchor="middle" font-family="{FONT}" font-size="15" fill="{MUTED}" letter-spacing="2">CONTRIBUTIONS · LAST 12 MONTHS</text>
+          <g font-family="{FONT}" text-anchor="middle">
+            <g>{fade(0.1)}
+              <text x="140" y="112" font-size="52" font-weight="700" fill="url(#g)">{total:,}</text>
+              <text x="140" y="146" font-size="16" fill="{TEXT}">Total contributions</text>
+              <text x="140" y="170" font-size="13" fill="{MUTED}">{active_days} active days</text>
+            </g>
+            <g>{fade(0.3)}
+              <circle cx="420" cy="104" r="48" fill="none" stroke="{BORDER}" stroke-width="8"/>
+              <circle cx="420" cy="104" r="48" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="{C}" stroke-dashoffset="{offset}" transform="rotate(-90 420 104)">
+                <animate attributeName="stroke-dashoffset" from="{C}" to="{offset}" dur="1.6s" begin="0.3s" fill="freeze"/>
+              </circle>
+              <text x="420" y="116" font-size="38" font-weight="700" fill="{TEXT}">{current}</text>
+              <text x="420" y="176" font-size="16" fill="{GREEN}" font-weight="600">Current streak</text>
+            </g>
+            <g>{fade(0.5)}
+              <text x="700" y="112" font-size="52" font-weight="700" fill="url(#g)">{longest}</text>
+              <text x="700" y="146" font-size="16" fill="{TEXT}">Longest streak</text>
+              <text x="700" y="170" font-size="13" fill="{MUTED}">best day: {best_day} contributions</text>
+            </g>
+          </g>
+          </svg>'''
+          open(os.path.join(OUT, "streak.svg"), "w", encoding="utf-8").write(streak_svg)
+
+          # ---------------- activity.svg ----------------
+          weekly = [sum(d["contributionCount"] for d in w) for w in weeks]
+          W, H, L, R, T, B = 840, 240, 52, 24, 56, 38
+          n = max(len(weekly), 2)
+          peak = max(max(weekly, default=0), 1)
+          step = (W - L - R) / (n - 1)
+          pts = [(L + i * step, T + (H - T - B) * (1 - v / peak)) for i, v in enumerate(weekly)]
+          line = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+          area = line + f" L {pts[-1][0]:.1f},{H - B} L {pts[0][0]:.1f},{H - B} Z"
+          grid = ""
+          for k in range(5):
+              y = T + (H - T - B) * k / 4
+              val = round(peak * (1 - k / 4))
+              grid += f'<line x1="{L}" y1="{y:.1f}" x2="{W - R}" y2="{y:.1f}" stroke="{BORDER}" stroke-width="1" stroke-dasharray="3 5"/>'
+              grid += f'<text x="{L - 10}" y="{y + 4:.1f}" text-anchor="end" font-size="11" fill="{MUTED}">{val}</text>'
+          labels, last_m = "", None
+          for i, w in enumerate(weeks):
+              d = dt.date.fromisoformat(w[0]["date"])
+              if d.month != last_m:
+                  if last_m is not None and i > 1 and i < len(weeks) - 1:
+                      labels += f'<text x="{L + i * step:.1f}" y="{H - 14}" text-anchor="middle" font-size="11" fill="{MUTED}">{d.strftime("%b")}</text>'
+                  last_m = d.month
+          dots = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{GREEN}"/>' for (x, y), v in zip(pts, weekly) if v == peak)
+          act_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Weekly GitHub contribution activity for {LOGIN}">
+          <title>Weekly GitHub contribution activity for {LOGIN}</title>
+          <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{GREEN}" stop-opacity="0.35"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></linearGradient></defs>
+          <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="14" fill="{BG}" stroke="{BORDER}" stroke-width="2"/>
+          <text x="{L}" y="34" font-family="{FONT}" font-size="15" fill="{MUTED}" letter-spacing="2">WEEKLY CONTRIBUTION ACTIVITY</text>
+          <g font-family="{FONT}">{grid}{labels}</g>
+          <path d="{area}" fill="url(#a)">{fade(0.6)}</path>
+          <path d="{line}" fill="none" stroke="{GREEN}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0">
+            <animate attributeName="stroke-dashoffset" from="1" to="0" dur="2.4s" begin="0s" fill="freeze"/>
+          </path>
+          {dots}
+          </svg>'''
+          open(os.path.join(OUT, "activity.svg"), "w", encoding="utf-8").write(act_svg)
+          print(f"streak.svg + activity.svg written to {OUT}: total={total} current={current} longest={longest}")
+          PYEOF
+
+      # ---- Publish -------------------------------------------------------------
+      - name: List generated files (README must use these exact names)
+        run: ls -la dist
+
+      - name: Publish to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
