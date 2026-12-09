@@ -11,7 +11,7 @@
   <rect x="0.5" y="0.5" width="759" height="161" rx="13" fill="#0d1117" stroke="#30363d"/>
   <text x="28" y="34" class="title">Contribution Streak</text><text x="28" y="56" class="sub">Calculated from the public GitHub contribution calendar</text><rect x="28" y="77" width="218" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
         <text x="42" y="98" class="label">CURRENT STREAK</text>
-        <text x="42" y="127" class="value">1</text>
+        <text x="42" y="127" class="value">0</text>
         <text x="218" y="127" text-anchor="end" class="small">days</text><rect x="266" y="77" width="218" height="66" rx="10" fill="#161b22" stroke="#30363d"/>
         <text x="280" y="98" class="label">LONGEST STREAK</text>
         <text x="280" y="127" class="value">11</text>
