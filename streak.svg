@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="GitHub contribution streak for wajahat-ali-mir-dev">
+<title>GitHub contribution streak for wajahat-ali-mir-dev</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFA6"/><stop offset="1" stop-color="#00B4FF"/></linearGradient></defs>
+<rect x="1" y="1" width="838" height="208" rx="14" fill="#0D1117" stroke="#30363d" stroke-width="2"/>
+<text x="420" y="34" text-anchor="middle" font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#8B949E" letter-spacing="2">CONTRIBUTIONS · LAST 12 MONTHS</text>
+<g font-family="'Segoe UI',Ubuntu,'Helvetica Neue',Arial,sans-serif" text-anchor="middle">
+  <g><animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.1s" fill="freeze"/>
+    <text x="140" y="112" font-size="52" font-weight="700" fill="url(#g)">5,705</text>
+    <text x="140" y="146" font-size="16" fill="#E6EDF3">Total contributions</text>
+    <text x="140" y="170" font-size="13" fill="#8B949E">47 active days</text>
+  </g>
+  <g><animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.3s" fill="freeze"/>
+    <circle cx="420" cy="104" r="48" fill="none" stroke="#30363d" stroke-width="8"/>
+    <circle cx="420" cy="104" r="48" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" transform="rotate(-90 420 104)">
+      <animate attributeName="stroke-dashoffset" from="301.6" to="301.6" dur="1.6s" begin="0.3s" fill="freeze"/>
+    </circle>
+    <text x="420" y="116" font-size="38" font-weight="700" fill="#E6EDF3">0</text>
+    <text x="420" y="176" font-size="16" fill="#00FFA6" font-weight="600">Current streak</text>
+  </g>
+  <g><animate attributeName="opacity" from="0" to="1" dur="0.8s" begin="0.5s" fill="freeze"/>
+    <text x="700" y="112" font-size="52" font-weight="700" fill="url(#g)">11</text>
+    <text x="700" y="146" font-size="16" fill="#E6EDF3">Longest streak</text>
+    <text x="700" y="170" font-size="13" fill="#8B949E">best day: 1494 contributions</text>
+  </g>
+</g>
+</svg>
