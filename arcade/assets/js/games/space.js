@@ -1,0 +1,21 @@
+export class SpaceGame {
+  constructor(){this.name='ORBIT DEFENDER';this.status='ready';this.score=0;this.lives=3;this.level=1;this.best=0;this.keys=new Set();this.reset();}
+  reset(){this.ship={x:480,y:500};this.bullets=[];this.enemies=[];this.spawnWave();this.cooldown=0;this.enemyFireTimer=.7;this.invuln=0;this.enemyBullets=[];this.stars=Array.from({length:50},()=>({x:Math.random()*960,y:Math.random()*560,s:.4+Math.random()*1.6}));}
+  spawnWave(){this.enemies=[];for(let r=0;r<3;r++)for(let c=0;c<8;c++)this.enemies.push({x:190+c*84,y:80+r*54,base:190+c*84,phase:Math.random()*6.2,r,c,alive:true});}
+  start(){this.score=0;this.lives=3;this.level=1;this.reset();this.status='running';}
+  pause(){if(this.status==='running')this.status='paused';}
+  resume(){if(this.status==='paused')this.status='running';}
+  keyDown(k){this.keys.add(k.toLowerCase());}
+  keyUp(k){this.keys.delete(k.toLowerCase());}
+  pointerMove(x,y,w,h){this.ship.x=Math.max(35,Math.min(925,x/w*960));this.ship.y=Math.max(260,Math.min(525,y/h*560));}
+  pointerDown(){this.fire();}
+  fire(){if(this.cooldown<=0){this.bullets.push({x:this.ship.x,y:this.ship.y-20});this.cooldown=.22;}}
+  update(dt,w,h){if(this.status!=='running')return;const s=Math.min(2,dt*60);if(this.keys.has('arrowleft')||this.keys.has('a'))this.ship.x-=7*s;if(this.keys.has('arrowright')||this.keys.has('d'))this.ship.x+=7*s;if(this.keys.has('arrowup')||this.keys.has('w'))this.ship.y-=5*s;if(this.keys.has('arrowdown')||this.keys.has('s'))this.ship.y+=5*s;this.ship.x=Math.max(35,Math.min(925,this.ship.x));this.ship.y=Math.max(275,Math.min(525,this.ship.y));if(this.keys.has(' ')||this.keys.has('enter'))this.fire();this.cooldown=Math.max(0,this.cooldown-dt);this.invuln=Math.max(0,this.invuln-dt);this.enemyFireTimer-=dt;
+    this.bullets.forEach(b=>b.y-=9*s);this.bullets=this.bullets.filter(b=>b.y>0);for(const e of this.enemies){if(!e.alive)continue;e.x=e.base+Math.sin(performance.now()/500+e.phase)*25;e.y+=Math.sin(performance.now()/900+e.phase)*.15;for(const b of this.bullets){if(Math.abs(b.x-e.x)<19&&Math.abs(b.y-e.y)<16){e.alive=false;b.y=-100;this.score+=15;break;}}}this.bullets=this.bullets.filter(b=>b.y>0);
+    if(this.enemies.every(e=>!e.alive)){this.level++;this.spawnWave();this.enemyBullets=[];this.enemyFireTimer=.6;}
+    if(this.enemyFireTimer<=0){const active=this.enemies.filter(e=>e.alive);if(active.length){const shooter=active[Math.floor(Math.random()*active.length)];this.enemyBullets.push({x:shooter.x,y:shooter.y+14});}this.enemyFireTimer=Math.max(.42,1.15-(this.level-1)*.07);}
+    this.enemyBullets.forEach(b=>b.y+=5.2*s);this.enemyBullets=this.enemyBullets.filter(b=>b.y<580);if(this.invuln<=0){const hitIndex=this.enemyBullets.findIndex(b=>Math.abs(b.x-this.ship.x)<15&&Math.abs(b.y-this.ship.y)<20);if(hitIndex>=0){this.enemyBullets.splice(hitIndex,1);this.lives--;this.invuln=1.05;if(this.lives<=0)this.status='over';}}
+    this.stars.forEach(st=>{st.y+=st.s*s;if(st.y>560){st.y=0;st.x=Math.random()*960;}});
+  }
+  render(ctx,w,h){ctx.fillStyle='#050b19';ctx.fillRect(0,0,w,h);const sx=w/960,sy=h/560;ctx.fillStyle='#b6c9ee';for(const st of this.stars){ctx.globalAlpha=.35+st.s*.3;ctx.fillRect(st.x*sx,st.y*sy,st.s*1.3,st.s*1.3);}ctx.globalAlpha=1;for(const e of this.enemies){if(!e.alive)continue;ctx.save();ctx.translate(e.x*sx,e.y*sy);ctx.fillStyle=['#ff7b9d','#a58bff','#4de1f2'][e.r];ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=12;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(18,1);ctx.lineTo(12,12);ctx.lineTo(0,7);ctx.lineTo(-12,12);ctx.lineTo(-18,1);ctx.closePath();ctx.fill();ctx.restore();}ctx.fillStyle='#ffe17d';ctx.shadowColor='#ffe17d';ctx.shadowBlur=10;for(const b of this.bullets){ctx.fillRect((b.x-2)*sx,(b.y-9)*sy,4*sx,13*sy);}ctx.fillStyle='#ff759c';ctx.shadowColor='#ff4f83';ctx.shadowBlur=9;for(const b of this.enemyBullets){ctx.beginPath();ctx.arc(b.x*sx,b.y*sy,4*sx,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#5be4f4';ctx.shadowColor='#5be4f4';ctx.shadowBlur=18;ctx.beginPath();ctx.moveTo(this.ship.x*sx,(this.ship.y-20)*sy);ctx.lineTo((this.ship.x+20)*sx,(this.ship.y+16)*sy);ctx.lineTo(this.ship.x*sx,(this.ship.y+9)*sy);ctx.lineTo((this.ship.x-20)*sx,(this.ship.y+16)*sy);ctx.closePath();ctx.fill();ctx.shadowBlur=0;}
+}

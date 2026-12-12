@@ -1,0 +1,15 @@
+{
+  "name": "Developer Arcade by Wajahat Ali Mir",
+  "short_name": "Developer Arcade",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#080d1a",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

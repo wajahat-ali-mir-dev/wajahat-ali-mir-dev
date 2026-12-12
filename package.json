@@ -1,0 +1,10 @@
+{
+  "name": "wajahat-ali-mir-developer-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-hosted HTML5 arcade accompanying the Wajahat Ali Mir GitHub profile README.",
+  "scripts": {
+    "test:arcade": "node tests/arcade-smoke.mjs"
+  }
+}

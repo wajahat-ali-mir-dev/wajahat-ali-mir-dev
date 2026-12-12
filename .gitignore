@@ -1,0 +1,11 @@
+# Python build/test artifacts
+__pycache__/
+*.py[cod]
+
+# Local tooling artifacts
+.DS_Store
+Thumbs.db
+npm-debug.log*
+
+# Local static-site build output
+/site/

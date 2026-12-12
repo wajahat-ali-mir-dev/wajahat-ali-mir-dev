@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d1a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Play Wajahat Ali Mir's browser-based Developer Arcade: Maze Munch, Brick Breaker and Orbit Defender. Free HTML5 games with keyboard and touch controls.">
+  <meta name="keywords" content="Wajahat Ali Mir, developer arcade, HTML5 games, browser games, maze game, brick breaker, space shooter, JavaScript game">
+  <meta name="author" content="Wajahat Ali Mir">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Developer Arcade | Wajahat Ali Mir">
+  <meta property="og:description" content="Play three original browser arcade games: Maze Munch, Brick Breaker and Orbit Defender.">
+  <meta property="og:url" content="https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/">
+  <meta property="og:image" content="https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Developer Arcade | Wajahat Ali Mir">
+  <meta name="twitter:description" content="Browser arcade games built with HTML5 Canvas and JavaScript.">
+  <meta property="og:site_name" content="Wajahat Ali Mir">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/og-image.png">
+  <title>Wajahat Ali Mir Developer Arcade | Free HTML5 Browser Games</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Wajahat Ali Mir Developer Arcade",
+        "url": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/",
+        "description": "Play three free browser arcade games with keyboard and touch controls.",
+        "author": { "@id": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/#author" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/#author",
+        "name": "Wajahat Ali Mir",
+        "url": "https://wajahatali-seven.vercel.app/"
+      },
+      {
+        "@type": "ItemList",
+        "name": "Developer Arcade Games",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Maze Munch", "url": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/?game=maze" },
+          { "@type": "ListItem", "position": 2, "name": "Brick Breaker", "url": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/?game=breakout" },
+          { "@type": "ListItem", "position": 3, "name": "Orbit Defender", "url": "https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/?game=space" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#arcade">Skip to games</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div><div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="https://wajahatali-seven.vercel.app/" aria-label="Wajahat Ali Mir portfolio" target="_blank" rel="noopener noreferrer"><span class="brand-mark">W</span><span><strong>WAJAHAT<span class="accent">.</span></strong><small>DEVELOPER ARCADE</small></span></a>
+    <nav aria-label="Main navigation"><a href="#games">Games</a><a href="#controls">Controls</a><a href="https://wajahatali-seven.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></nav>
+  </header>
+  <main id="arcade" class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse-dot"></span> BUILT FOR THE LOVE OF PLAY</div>
+      <h1>THE <span>DEVELOPER</span><br>ARCADE</h1>
+      <p class="hero-copy">Three quick games. Zero downloads. Just open, play, and beat your best score.</p>
+      <div class="hero-meta"><span>HTML5 CANVAS</span><i></i><span>KEYBOARD + TOUCH</span><i></i><span>LOCAL HIGH SCORES</span></div>
+    </section>
+
+    <section id="games" class="game-select" aria-label="Choose a game">
+      <button class="game-card active" type="button" data-game="maze" aria-pressed="true"><span class="game-icon maze-icon">◉</span><span class="game-card-copy"><strong>MAZE MUNCH</strong><small>Collect. Dodge. Escape.</small></span><span class="card-arrow">↗</span></button>
+      <button class="game-card" type="button" data-game="breakout" aria-pressed="false"><span class="game-icon brick-icon">▦</span><span class="game-card-copy"><strong>BRICK BREAKER</strong><small>Keep the ball alive.</small></span><span class="card-arrow">↗</span></button>
+      <button class="game-card" type="button" data-game="space" aria-pressed="false"><span class="game-icon space-icon">✦</span><span class="game-card-copy"><strong>ORBIT DEFENDER</strong><small>Defend the launch zone.</small></span><span class="card-arrow">↗</span></button>
+    </section>
+
+    <section class="cabinet" aria-label="Arcade game area">
+      <div class="cabinet-top"><div><span class="live-indicator"></span><span id="game-label">MAZE MUNCH</span><span class="cabinet-sub"> / PLAYER 01</span></div><div class="cabinet-tools"><span class="key-hint">ESC <small>PAUSE</small></span><span class="cabinet-status" id="status" role="status" aria-live="polite">READY</span></div></div>
+      <div class="hud">
+        <div><small>SCORE</small><strong id="score">000000</strong></div>
+        <div><small>BEST</small><strong id="best">000000</strong></div>
+        <div><small id="life-label">LIVES</small><strong id="lives">03</strong></div>
+        <div><small>LEVEL</small><strong id="level">01</strong></div>
+      </div>
+      <div class="screen-wrap">
+        <canvas id="game" width="960" height="560" aria-label="Game canvas. Use the controls listed below to play."><p>Your browser does not support HTML5 Canvas. Use a current version of Chrome, Edge, Firefox or Safari.</p></canvas>
+        <div class="screen-scanlines" aria-hidden="true"></div>
+        <div class="screen-overlay" id="overlay"><div class="overlay-chip">READY PLAYER ONE</div><h2 id="overlay-title">READY?</h2><p id="overlay-copy">Press start when you're ready.</p><button class="primary-btn" id="overlay-start" type="button">START GAME <span>→</span></button></div>
+      </div>
+      <div class="cabinet-bottom">
+        <div class="control-description" id="control-description">MOVE <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> OR <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+        <div class="action-buttons"><button type="button" id="pause-btn" class="ghost-btn">Ⅱ PAUSE</button><button type="button" id="restart-btn" class="primary-btn small-btn">↻ RESTART</button></div>
+      </div>
+    </section>
+
+    <section class="below-grid" id="controls">
+      <article class="info-card"><span class="info-kicker">HOW TO PLAY</span><h2 id="instructions-title">Find your way through the maze.</h2><p id="instructions-text">Collect every energy dot and avoid the roaming sentries. Clear the board to advance your score. You have three lives.</p></article>
+      <article class="info-card touch-card"><span class="info-kicker">TOUCH CONTROLS</span><h2>On a phone?</h2><p>Use the directional pad below for movement and the on-screen action key for shooting. You can also drag on the game screen to move your paddle in Brick Breaker.</p><div class="touch-pad" aria-label="Touch game controls"><button type="button" data-pad="up" aria-label="Move up">▲</button><div><button type="button" data-pad="left" aria-label="Move left">◀</button><button type="button" data-pad="down" aria-label="Move down">▼</button><button type="button" data-pad="right" aria-label="Move right">▶</button></div><button type="button" class="fire-pad" data-pad="fire" aria-label="Fire">FIRE</button></div></article>
+    </section>
+    <footer><span>DESIGNED & BUILT BY <a href="https://wajahatali-seven.vercel.app/">WAJAHAT ALI MIR</a></span><span>PLAY FAIR · HAVE FUN · REPEAT</span></footer>
+  </main>
+  <script type="module" src="./assets/js/main.js"></script>
+</body>
+</html>
