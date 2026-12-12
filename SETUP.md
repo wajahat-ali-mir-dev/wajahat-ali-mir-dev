@@ -1,1 +1,1 @@
-Full installation, Pages deployment and troubleshooting instructions: [docs/SETUP.md](docs/SETUP.md).
+Full installation, GitHub Pages deployment, workflow troubleshooting, and local testing instructions: [docs/SETUP.md](docs/SETUP.md).\n

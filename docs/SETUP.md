@@ -25,14 +25,15 @@ Do not upload the outer ZIP folder itself as one nested directory. The contents 
 
 1. Open repository **Settings → Pages**.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Commit/push the package to `main`, or manually run **Actions → Deploy Developer Arcade to GitHub Pages → Run workflow**.
-4. Wait for the `build` and `deploy` jobs to complete successfully.
+3. Commit/push the package to `main`, or manually run **Actions → Deploy Developer Arcade to GitHub Pages → Run workflow**. The workflow now requests Pages write permission and asks `configure-pages` to enable Pages when the site has not yet been created.
+4. Wait for both `build` and `deploy` jobs to show **green / Success**. A run that says **Queued** or **Waiting** has not started yet; a red **Failure** is not a waiting state.
+5. If GitHub still reports that Pages is not enabled, open **Settings → Pages**, choose **GitHub Actions** under **Build and deployment → Source**, save, and rerun the deployment workflow.
 
 Expected Arcade URL:
 
 `https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/`
 
-The three game links in the README point to this URL with a game query parameter. If Pages is not enabled or the deployment has not succeeded, the link will not be live yet.
+The three game links in the README point to this URL with a game query parameter. The arcade URL returns 404 until a successful Pages deployment has published the `site/arcade/` directory.
 
 ## Enable profile SVG refresh
 
