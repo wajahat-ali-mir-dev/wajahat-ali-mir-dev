@@ -6,7 +6,7 @@
 <text x="25" y="27" class="cap">LANGUAGES · AI · FRAMEWORKS · TOOLS · IT</text>
 <g>
 <rect class="pill" x="25" y="44" width="112" height="38" rx="9"/><circle cx="41" cy="63" r="5" fill="#3572a5"/><text class="label" x="55" y="68">Python</text>
-<rect class="pill" x="147" y="44" width="158" height="38" rx="9"/><circle cx="163" cy="63" r="5" fill="#a78bfa"/><text class="label" x="177" y="68">Artificial AI</text>
+<rect class="pill" x="147" y="44" width="158" height="38" rx="9"/><circle cx="163" cy="63" r="5" fill="#a78bfa"/><text class="label" x="177" y="68">AI &amp; ML</text>
 <rect class="pill" x="315" y="44" width="130" height="38" rx="9"/><circle cx="331" cy="63" r="5" fill="#f1e05a"/><text class="label" x="345" y="68">JavaScript</text>
 <rect class="pill" x="455" y="44" width="132" height="38" rx="9"/><circle cx="471" cy="63" r="5" fill="#3178c6"/><text class="label" x="485" y="68">TypeScript</text>
 <rect class="pill" x="597" y="44" width="140" height="38" rx="9"/><circle cx="613" cy="63" r="5" fill="#61dafb"/><text class="label" x="627" y="68">React Native</text>
