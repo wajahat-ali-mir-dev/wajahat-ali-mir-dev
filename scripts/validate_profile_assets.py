@@ -58,7 +58,7 @@ def safe_embedded_png(value: str) -> bool:
         decoded = base64.b64decode(encoded, validate=True)
     except (ValueError, base64.binascii.Error):
         return False
-    return len(decoded) <= 262_144 and decoded.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+    return len(decoded) <= 262_144 and decoded.startswith(b"\x89PNG\r\n\x1a\n")
 
 
 errors = []
