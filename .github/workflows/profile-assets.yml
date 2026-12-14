@@ -28,10 +28,10 @@ jobs:
       contents: read
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: "false"
@@ -53,7 +53,7 @@ jobs:
             dist/github-snake-dark.svg?palette=github-dark
 
       - name: Generate contribution arcade animations
-        uses: abozanona/pacman-contribution-graph@v5.0.0
+        uses: abozanona/pacman-contribution-graph@v5.3.2
         continue-on-error: true
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -80,7 +80,7 @@ jobs:
         run: python scripts/validate_profile_assets.py
 
       - name: Upload generated images
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: profile-assets
           path: profile/*.svg
@@ -95,10 +95,10 @@ jobs:
       contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download generated images
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: profile-assets
           path: profile
