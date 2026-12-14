@@ -1,8 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
-<title id="title">Wajahat Ali Mir — Mobile Application Developer</title><desc id="desc">A dark navy and electric cyan abstract developer banner with the name Wajahat Ali Mir and React Native, Android, Kotlin, TypeScript and JavaScript.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".55" stop-color="#102b4e"/><stop offset="1" stop-color="#101827"/></linearGradient><linearGradient id="line" x1="0" x2="1"><stop stop-color="#26d9ff"/><stop offset="1" stop-color="#9b7cff"/></linearGradient><radialGradient id="glow"><stop stop-color="#13bfea" stop-opacity=".32"/><stop offset="1" stop-color="#13bfea" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="300" rx="24" fill="url(#bg)"/><circle cx="1040" cy="80" r="280" fill="url(#glow)"/><circle cx="130" cy="310" r="250" fill="url(#glow)" opacity=".65"/>
-<g opacity=".16" stroke="#79b9ff"><path d="M0 50H1200M0 100H1200M0 150H1200M0 200H1200M0 250H1200"/><path d="M80 0V300M160 0V300M240 0V300M320 0V300M400 0V300M480 0V300M560 0V300M640 0V300M720 0V300M800 0V300M880 0V300M960 0V300M1040 0V300M1120 0V300"/></g>
-<rect x="54" y="48" width="5" height="205" rx="3" fill="url(#line)"/><text x="88" y="105" fill="#83eaff" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" letter-spacing="4">MOBILE APPLICATION ENGINEERING</text><text x="84" y="165" fill="#f4f8ff" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="800">WAJAHAT ALI MIR</text><text x="88" y="207" fill="#b8c9df" font-family="Arial,Helvetica,sans-serif" font-size="22">React Native · Android · Kotlin · TypeScript</text><text x="88" y="250" fill="#83eaff" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="2">BUILDING USEFUL PRODUCTS WITH CLEAN, MAINTAINABLE CODE</text>
-<g transform="translate(1010 150)" fill="none" stroke="url(#line)" stroke-width="3"><path d="M-65 -35L-18 -70L32 -42L67 5L30 52L-27 68L-66 28Z"/><path d="M-18 -70L-27 68M-65 -35L67 5M32 -42L-66 28" opacity=".6"/><circle r="14" fill="#25d9ff" fill-opacity=".18"/><circle r="5" fill="#9beeff" stroke="none"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">Wajahat Ali Mir — Python, AI and Software Development</title>
+<desc id="desc">A modern dark technology banner featuring Python development, artificial intelligence, React Native, mobile applications and network troubleshooting.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071426"/><stop offset=".52" stop-color="#102c50"/><stop offset="1" stop-color="#101827"/></linearGradient>
+  <linearGradient id="accent" x1="0" x2="1"><stop stop-color="#21d4fd"/><stop offset=".52" stop-color="#6d8cff"/><stop offset="1" stop-color="#b18cff"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#21d4fd" stop-opacity=".3"/><stop offset="1" stop-color="#21d4fd" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+<circle cx="1060" cy="120" r="270" fill="url(#glow)"/><circle cx="80" cy="340" r="250" fill="url(#glow)" opacity=".5"/>
+<g stroke="#82baff" opacity=".12"><path d="M0 64H1200M0 128H1200M0 192H1200M0 256H1200"/><path d="M64 0V320M128 0V320M192 0V320M256 0V320M320 0V320M384 0V320M448 0V320M512 0V320M576 0V320M640 0V320M704 0V320M768 0V320M832 0V320M896 0V320M960 0V320M1024 0V320M1088 0V320M1152 0V320"/></g>
+<rect x="56" y="48" width="5" height="224" rx="3" fill="url(#accent)"/>
+<text x="88" y="100" fill="#8deaff" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="4">SOFTWARE DEVELOPMENT · AUTOMATION · IT</text>
+<text x="84" y="166" fill="#f5f8ff" font-family="Arial,Helvetica,sans-serif" font-size="57" font-weight="800">WAJAHAT ALI MIR</text>
+<text x="88" y="211" fill="#c5d5e8" font-family="Arial,Helvetica,sans-serif" font-size="23">Python · Artificial Intelligence · React Native · Android</text>
+<text x="88" y="255" fill="#8deaff" font-family="Arial,Helvetica,sans-serif" font-size="14" letter-spacing="2">BUILDING PRACTICAL SOFTWARE AND SOLVING REAL-WORLD TECHNICAL PROBLEMS</text>
+<g transform="translate(1010 160)" fill="none" stroke="url(#accent)" stroke-width="3">
+  <path d="M0 -84L72 -42L72 42L0 84L-72 42L-72 -42Z"/>
+  <circle r="37" opacity=".7"/><circle r="12" fill="#21d4fd" fill-opacity=".22"/>
+  <path d="M-72 -42L72 42M72 -42L-72 42M0 -84V84" opacity=".45"/>
+  <circle cx="0" cy="-84" r="5" fill="#8deaff"/><circle cx="72" cy="42" r="5" fill="#8deaff"/><circle cx="-72" cy="42" r="5" fill="#8deaff"/>
+</g>
 </svg>
