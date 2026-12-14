@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Verify that all SVG assets referenced by the profile are well-formed XML."""
+"""Verify profile SVG assets are valid and contain no unsafe embedded resources."""
 from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-paths = sorted(set(re.findall(r'(?:srcset="|src=")\./(profile/[^"]+\.svg)', readme)))
-# Include assets referenced from HTML picture tags even if a markdown parser changes whitespace.
+paths = sorted(set(re.findall(r'(?:srcset="|src=")\\./(profile/[^"]+\\.svg)', readme)))
+# Include known profile assets even if README formatting changes.
 for name in [
     "header.svg", "technology-stack.svg", "arcade-launch.svg", "stats.svg", "streak.svg", "top-languages.svg", "contribution-graph.svg", "trophies.svg",
     "github-snake.svg", "github-snake-dark.svg",
@@ -16,6 +17,25 @@ for name in [
     "galaga-contribution-graph.svg", "galaga-contribution-graph-dark.svg",
 ]:
     paths.append(f"profile/{name}")
+
+
+def safe_anchor_href(value: str) -> bool:
+    """Allow fragment, same-repository relative links, and GitHub web links on <a> only."""
+    value = value.strip()
+    if not value:
+        return True
+    if value.startswith("#"):
+        return True
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc:
+        return parsed.scheme == "https" and parsed.hostname in {"github.com", "www.github.com"} and not parsed.username and not parsed.password
+    # Relative links must not escape the repository or use protocol-relative syntax.
+    if value.startswith(("/", "\\\\")) or "\\\\" in value:
+        return False
+    parts = Path(parsed.path).parts
+    return bool(parts) and all(part not in {"", ".", ".."} for part in parts)
+
+
 errors = []
 for rel in sorted(set(paths)):
     path = ROOT / rel
@@ -41,11 +61,16 @@ for rel in sorted(set(paths)):
                 if attr_name.startswith("on") or "javascript:" in value_lower or "data:text/html" in value_lower:
                     errors.append(f"unsafe attribute {attr_name}: {rel}")
                     break
-                if attr_name in {"href", "src"} and value_lower and not value_lower.startswith("#"):
-                    errors.append(f"external or embedded resource reference in {attr_name}: {rel}")
-                    break
+                if attr_name in {"href", "src"} and value_lower:
+                    if attr_name == "href" and tag == "a":
+                        if not safe_anchor_href(value):
+                            errors.append(f"unsafe anchor link in href: {rel}")
+                            break
+                    elif not value_lower.startswith("#"):
+                        errors.append(f"external or embedded resource reference in {attr_name}: {rel}")
+                        break
     except ET.ParseError as exc:
         errors.append(f"invalid XML: {rel}: {exc}")
 if errors:
-    raise SystemExit("SVG validation failed:\n" + "\n".join(errors))
+    raise SystemExit("SVG validation failed:\\n" + "\\n".join(errors))
 print(f"Validated {len(set(paths))} profile SVG files.")
