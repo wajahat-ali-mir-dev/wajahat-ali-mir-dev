@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify profile SVG assets are valid and contain no unsafe embedded resources."""
 from pathlib import Path
+import base64
 import re
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
@@ -45,6 +46,20 @@ def safe_profile_resource(value: str) -> bool:
     target = (ROOT / Path(*parts)).resolve()
     return target.is_relative_to(ROOT.resolve()) and target.is_file()
 
+def safe_embedded_png(value: str) -> bool:
+    """Allow small, valid PNG data URIs only on SVG image elements."""
+    prefix = "data:image/png;base64,"
+    if not value.startswith(prefix):
+        return False
+    encoded = value[len(prefix):]
+    if len(encoded) > 350_000 or not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", encoded):
+        return False
+    try:
+        decoded = base64.b64decode(encoded, validate=True)
+    except (ValueError, base64.binascii.Error):
+        return False
+    return len(decoded) <= 262_144 and decoded.startswith(b"\\x89PNG\\r\\n\\x1a\\n")
+
 
 errors = []
 for rel in sorted(set(paths)):
@@ -76,9 +91,11 @@ for rel in sorted(set(paths)):
                         if not safe_anchor_href(value):
                             errors.append(f"unsafe anchor link in href: {rel}")
                             break
-                    elif not value_lower.startswith("#") and not safe_profile_resource(value):
-                        errors.append(f"external or unsafe embedded resource reference in {attr_name}: {rel}")
-                        break
+                    elif not value_lower.startswith("#"):
+                        allowed_embedded_image = tag == "image" and attr_name == "href" and safe_embedded_png(value)
+                        if not allowed_embedded_image and not safe_profile_resource(value):
+                            errors.append(f"external or unsafe embedded resource reference in {attr_name}: {rel}")
+                            break
     except ET.ParseError as exc:
         errors.append(f"invalid XML: {rel}: {exc}")
 if errors:
