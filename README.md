@@ -1,117 +1,167 @@
 <p align="center">
-  <img src="./profile/header.svg" alt="Wajahat Ali Mir — React Native, Android and Kotlin mobile application developer" width="100%" />
+  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/header.svg?v=20261214" alt="Wajahat Ali Mir — Python, AI, React Native, Android and network troubleshooting" width="100%" />
 </p>
 
 <h1 align="center">Wajahat Ali Mir</h1>
 
 <p align="center">
-  <strong>Mobile Application Developer · React Native · Android · Kotlin</strong>
+  <strong>Software Developer · Python · Artificial Intelligence · React Native · Android · IT & Network Troubleshooting</strong>
 </p>
 
 <p align="center">
   <a href="https://wajahatali-seven.vercel.app/">Portfolio</a> ·
   <a href="https://github.com/wajahat-ali-mir-dev">GitHub</a> ·
-  <a href="https://www.linkedin.com/in/wajahat-ali-mir-dev">LinkedIn</a> ·
+  <a href="https://pk.linkedin.com/in/wmirrites">LinkedIn</a> ·
   <a href="https://wa.me/923700882006">Contact</a>
 </p>
 
-<p align="center"><strong>PORTFOLIO · GITHUB REPOSITORIES · LINKEDIN</strong></p>
+<p align="center"><strong>SOFTWARE DEVELOPMENT · PYTHON AUTOMATION · AI · MOBILE APPS · IT SUPPORT</strong></p>
 
 ---
 
-## About
+## About Wajahat Ali Mir
 
-I’m **Wajahat Ali Mir**, a software developer focused on **mobile application development** with **React Native** and native **Android** technologies. I work with TypeScript, JavaScript, Kotlin and Java, with an interest in practical product design, reusable components, maintainable architecture and reliable user experiences.
+I’m **Wajahat Ali Mir**, a software developer interested in building useful software, practical automation, and reliable digital experiences. My work and learning span **Python development, artificial intelligence (AI), React Native mobile applications, JavaScript, TypeScript, and Android development**.
 
-I enjoy turning ideas into usable applications, improving interface quality, and learning the engineering practices that make software easier to test, maintain and extend.
+I enjoy solving practical problems with code: organizing workflows, building application features, connecting services through APIs, improving user interfaces, and troubleshooting technical issues. I value readable code, maintainable project structure, clear documentation, and solutions that work reliably in everyday use.
 
-## Engineering Focus
+This GitHub profile brings together my software projects, experiments, automation work, technical learning, and development activity.
 
-| Focus | What I work with |
+## Core Technical Interests
+
+| Area | Technologies and topics |
 |---|---|
-| Mobile apps | React Native, Android, Kotlin, Java |
-| Languages | TypeScript, JavaScript, Kotlin, Java, Python, PHP |
-| UI engineering | Responsive layouts, reusable components, navigation, accessibility |
-| Application structure | Modular code, maintainability, state handling, data persistence |
-| Development workflow | Git, GitHub, debugging, testing and iterative improvement |
+| Python development | Python scripting, automation, application logic, data handling and desktop/web project development |
+| Artificial intelligence | AI fundamentals, practical AI tools, intelligent automation, AI-assisted workflows and applied experimentation |
+| Mobile application development | React Native, Android application workflows, cross-platform interfaces and mobile UI |
+| Web development | JavaScript, TypeScript, HTML, CSS, responsive interfaces and API integration |
+| Application engineering | Modular architecture, reusable components, debugging, testing, data persistence and documentation |
+| IT and network troubleshooting | Windows connectivity, TCP/IP basics, IP configuration, DNS, DHCP, gateways, Wi-Fi, LAN diagnostics and command-line troubleshooting |
+| Developer workflow | Git, GitHub, version control, issue investigation and iterative development |
+
+## Python, AI and Automation
+
+Python is an important part of my development toolkit. I use it to explore practical software solutions, automate repetitive tasks, process information, and build project features. My AI interests include understanding how artificial intelligence can support useful applications, improve workflows, and assist with problem-solving.
+
+Areas I explore include:
+
+- Python scripting and task automation
+- File, data and workflow processing
+- API integration and application utilities
+- AI concepts, tools and responsible practical use
+- Experimenting with AI-assisted productivity and software workflows
+- Debugging, error handling and maintainable project organization
+
+## IT Support and Network Troubleshooting
+
+I’m also interested in practical IT support and network diagnostics. This includes understanding how devices connect, identifying common connectivity problems, and following a structured troubleshooting process rather than relying on guesswork.
+
+Topics covered in my technical learning and troubleshooting interests include:
+
+- **IP addressing:** IPv4 configuration, subnet and default-gateway basics
+- **DNS troubleshooting:** checking name resolution and diagnosing domain lookup failures
+- **DHCP:** understanding automatic IP assignment and common lease/configuration issues
+- **Wi-Fi and LAN:** checking signal, router connectivity, local network access and device configuration
+- **Windows network commands:** using `ipconfig`, `ping`, `tracert`, `nslookup` and `netstat` to investigate connectivity
+- **Connectivity diagnosis:** separating device, local network, DNS, router and internet-service problems
+- **Basic network security awareness:** firewall settings, secure Wi-Fi practices and careful configuration changes
+
+My approach is systematic: identify the symptoms, check the local configuration, test connectivity in stages, isolate the likely cause, apply a safe fix, and verify the result.
 
 ## Technology Stack
 
 <p align="center">
-  <img alt="TypeScript, JavaScript, React Native, Android, Kotlin, Java, Python, PHP, HTML, CSS, Git and GitHub" src="./profile/technology-stack.svg" width="100%" />
+  <img alt="Python, artificial intelligence, JavaScript, TypeScript, React Native, Android, PHP, HTML, CSS, Git, GitHub and networking" src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/technology-stack.svg?v=20261214" width="100%" />
 </p>
 
 ## Selected Projects
 
-| Project | Platform / Stack | Focus |
+| Project | Technology | Project focus |
 |---|---|---|
-| **Buy-Own-Car** | React Native · Android | Mobile application project |
-| **Tasbeeh Fatimah** | Android | Focused Islamic utility application |
+| **AI Recognition / Attendance** | Python | Exploring computer-vision-based attendance workflows and application development |
+| **TablePilot Local POS** | Python | Local restaurant ordering, QR menu and staff billing workflow |
+| **WhatsApp Group Link Checker** | Python | Checking and organizing WhatsApp invite links with structured output |
+| **Buy-Own-Car** | React Native | Mobile application project |
+| **Tasbeeh Fatimah** | Android | Focused utility application |
 | **UI Components Lab** | React Native | Reusable components and mobile interface experiments |
 
-Explore the [public repositories](https://github.com/wajahat-ali-mir-dev?tab=repositories) for source code and project updates. Project descriptions above are intentionally limited to the information available in this profile; see each repository for its current implementation details.
-
----
+Explore my [public GitHub repositories](https://github.com/wajahat-ali-mir-dev?tab=repositories) for source code, project documentation and implementation details. Project status and features may evolve as repositories are updated.
 
 ## GitHub Overview
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/stats.svg?v=c70e14b" alt="GitHub profile statistics for Wajahat Ali Mir: public repositories, stars, followers and forks" width="100%" />
+  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/stats.svg?v=20261214" alt="GitHub statistics for Wajahat Ali Mir, including public repositories, stars, followers and forks" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./profile/streak.svg" alt="Wajahat Ali Mir's current and longest GitHub contribution streak and yearly contribution total" width="100%" />
+  <img src="./profile/streak.svg" alt="Wajahat Ali Mir GitHub contribution streak and yearly contribution summary" width="100%" />
 </p>
 
 ### Most Used Programming Languages
 
 <p align="center">
-  <img src="./profile/top-languages.svg" alt="Programming language distribution across Wajahat Ali Mir's public GitHub repositories" width="100%" />
+  <img src="./profile/top-languages.svg" alt="Most used programming languages in Wajahat Ali Mir's public GitHub repositories" width="100%" />
 </p>
 
-### Contribution Activity
+### GitHub Contribution Activity
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/contribution-graph.svg?v=c70e14b" alt="GitHub contribution activity calendar for the last 12 months" width="100%" />
+  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/contribution-graph.svg?v=20261214" alt="Wajahat Ali Mir GitHub contribution activity calendar for the last 12 months" width="100%" />
 </p>
 
-### Contribution Animations
+## Contribution Animations
 
-These are animated visualizations of the contribution calendar. They are **not interactive games inside GitHub**. Use the Play Arcade links below to control and play the browser games with a keyboard or touchscreen.
+The following animations visualize activity on my GitHub contribution calendar. Each animation is displayed directly in the profile—no dropdown or folding control is required.
 
-<details open>
-  <summary><strong>Contribution Snake</strong></summary>
-  <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/github-snake-dark.svg" /><img src="./profile/github-snake.svg" alt="Animated snake moving through the GitHub contribution calendar" width="100%" /></picture></p>
-</details>
-
-<details>
-  <summary><strong>Pac-Man Contribution Animation</strong></summary>
-  <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/pacman-contribution-graph-dark.svg" /><img src="./profile/pacman-contribution-graph.svg" alt="Pac-Man-style animated visualization of Wajahat's contribution activity" width="100%" /></picture></p>
-</details>
-
-<details>
-  <summary><strong>Breakout Contribution Animation</strong></summary>
-  <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/breakout-contribution-graph-dark.svg" /><img src="./profile/breakout-contribution-graph.svg" alt="Breakout-style animated visualization of GitHub contribution activity" width="100%" /></picture></p>
-</details>
-
-<details>
-  <summary><strong>Galaga Contribution Animation</strong></summary>
-  <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/galaga-contribution-graph-dark.svg" /><img src="./profile/galaga-contribution-graph.svg" alt="Galaga-style animated visualization of GitHub contribution activity" width="100%" /></picture></p>
-</details>
-
-### GitHub Milestones
+### Contribution Snake
 
 <p align="center">
-  <img src="./profile/trophies.svg" alt="Custom GitHub profile milestone board calculated from public repository and contribution data" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/github-snake-dark.svg" />
+    <img src="./profile/github-snake.svg" alt="Animated contribution snake moving across Wajahat Ali Mir's GitHub contribution calendar" width="100%" />
+  </picture>
 </p>
 
-<sub>This is a custom profile milestone graphic generated from public GitHub data. It is not an official GitHub achievement or award list.</sub>
+### Pac-Man Contribution Animation
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/pacman-contribution-graph-dark.svg" />
+    <img src="./profile/pacman-contribution-graph.svg" alt="Pac-Man-inspired animation representing GitHub contribution activity" width="100%" />
+  </picture>
+</p>
+
+### Breakout Contribution Animation
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/breakout-contribution-graph-dark.svg" />
+    <img src="./profile/breakout-contribution-graph.svg" alt="Breakout-inspired animation visualizing GitHub contribution activity" width="100%" />
+  </picture>
+</p>
+
+### Galaga Contribution Animation
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./profile/galaga-contribution-graph-dark.svg" />
+    <img src="./profile/galaga-contribution-graph.svg" alt="Galaga-inspired animation visualizing GitHub contribution activity" width="100%" />
+  </picture>
+</p>
+
+## GitHub Milestones
+
+<p align="center">
+  <img src="./profile/trophies.svg" alt="Custom GitHub profile milestone graphic generated from public repository and contribution data" width="100%" />
+</p>
+
+<sub>This is a custom profile graphic generated from public GitHub data. It is not an official GitHub achievement or award list.</sub>
 
 ---
 
 ## Play the Developer Arcade
 
-The profile animations above are visual-only. The separate **HTML5 Developer Arcade** contains interactive games that you can actually play in your browser. It supports keyboard and touch controls and saves personal best scores in your browser.
+The contribution animations above are visualizations. The separate **HTML5 Developer Arcade** contains interactive browser games with keyboard and touch controls and local high-score saving.
 
 <p align="center">
   <a href="https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/"><img alt="Launch the interactive Developer Arcade" src="./profile/arcade-launch.svg" /></a>
@@ -123,19 +173,18 @@ The profile animations above are visual-only. The separate **HTML5 Developer Arc
 | **Brick Breaker** | [Play Brick Breaker](https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/?game=breakout) | Arrow keys / A-D / mouse / touch |
 | **Orbit Defender** (Galaga-inspired) | [Play Orbit Defender](https://wajahat-ali-mir-dev.github.io/wajahat-ali-mir-dev/arcade/?game=space) | Arrow keys / WASD + Space; touch pad |
 
+## Connect with Wajahat Ali Mir
+
+- **LinkedIn:** [linkedin.com/in/wmirrites](https://pk.linkedin.com/in/wmirrites)
+- **GitHub:** [github.com/wajahat-ali-mir-dev](https://github.com/wajahat-ali-mir-dev)
+- **Portfolio:** [wajahatali-seven.vercel.app](https://wajahatali-seven.vercel.app/)
+- **DEV Community:** [dev.to/wajahat_ali_mir_dev](https://dev.to/wajahat_ali_mir_dev)
+- **Substack:** [mrwajahatalimir.substack.com](https://mrwajahatalimir.substack.com)
+- **X:** [@mrwajahatalimir](https://x.com/mrwajahatalimir)
+- **Pinterest:** [mrwajahatalimir](https://www.pinterest.com/mrwajahatalimir)
+- **Contact:** [WhatsApp](https://wa.me/923700882006)
+
 ---
 
-## Connect
-
-<p align="center">
-  <a href="https://wajahatali-seven.vercel.app/">Portfolio</a> ·
-  <a href="https://www.linkedin.com/in/wajahat-ali-mir-dev">LinkedIn</a> ·
-  <a href="https://dev.to/wajahat_ali_mir_dev">DEV Community</a> ·
-  <a href="https://mrwajahatalimir.substack.com">Substack</a> ·
-  <a href="https://x.com/mrwajahatalimir">X</a> ·
-  <a href="https://www.pinterest.com/mrwajahatalimir">Pinterest</a> ·
-  <a href="https://wa.me/923700882006">WhatsApp</a>
-</p>
-
-<p align="center"><strong>Build useful products. Keep the engineering thoughtful.</strong></p>
-
+<p align="center"><strong>Python · Artificial Intelligence · Mobile App Development · Software Automation · Network Troubleshooting</strong></p>
+<p align="center">Building practical solutions, learning continuously, and improving one project at a time.</p>
