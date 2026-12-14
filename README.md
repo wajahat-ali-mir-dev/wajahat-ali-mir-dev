@@ -56,7 +56,7 @@ Explore the [public repositories](https://github.com/wajahat-ali-mir-dev?tab=rep
 ## GitHub Overview
 
 <p align="center">
-  <img src="./profile/stats.svg" alt="GitHub profile statistics for Wajahat Ali Mir: public repositories, stars, followers and forks" width="100%" />
+  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/stats.svg?v=c70e14b" alt="GitHub profile statistics for Wajahat Ali Mir: public repositories, stars, followers and forks" width="100%" />
 </p>
 
 <p align="center">
@@ -72,7 +72,7 @@ Explore the [public repositories](https://github.com/wajahat-ali-mir-dev?tab=rep
 ### Contribution Activity
 
 <p align="center">
-  <img src="./profile/contribution-graph.svg" alt="GitHub contribution activity calendar for the last 12 months" width="100%" />
+  <img src="https://raw.githubusercontent.com/wajahat-ali-mir-dev/wajahat-ali-mir-dev/main/profile/contribution-graph.svg?v=c70e14b" alt="GitHub contribution activity calendar for the last 12 months" width="100%" />
 </p>
 
 ### Contribution Animations
