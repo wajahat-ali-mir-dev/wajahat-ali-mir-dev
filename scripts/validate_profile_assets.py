@@ -33,6 +33,18 @@ def safe_anchor_href(value: str) -> bool:
     parts = Path(parsed.path).parts
     return bool(parts) and all(part not in {"", ".", ".."} for part in parts)
 
+def safe_profile_resource(value: str) -> bool:
+    """Allow only existing, repository-local profile assets as SVG resources."""
+    value = value.strip()
+    parsed = urlsplit(value)
+    if parsed.scheme or parsed.netloc or parsed.query or value.startswith("/") or chr(92) in value:
+        return False
+    parts = Path(parsed.path).parts
+    if len(parts) < 2 or parts[0] != "profile" or any(part in {"", ".", ".."} for part in parts):
+        return False
+    target = (ROOT / Path(*parts)).resolve()
+    return target.is_relative_to(ROOT.resolve()) and target.is_file()
+
 
 errors = []
 for rel in sorted(set(paths)):
@@ -64,8 +76,8 @@ for rel in sorted(set(paths)):
                         if not safe_anchor_href(value):
                             errors.append(f"unsafe anchor link in href: {rel}")
                             break
-                    elif not value_lower.startswith("#"):
-                        errors.append(f"external or embedded resource reference in {attr_name}: {rel}")
+                    elif not value_lower.startswith("#") and not safe_profile_resource(value):
+                        errors.append(f"external or unsafe embedded resource reference in {attr_name}: {rel}")
                         break
     except ET.ParseError as exc:
         errors.append(f"invalid XML: {rel}: {exc}")
