@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
-paths = sorted(set(re.findall(r'(?:srcset="|src=")\\./(profile/[^"]+\\.svg)', readme)))
+paths = sorted(set(re.findall(r'(?:srcset="|src=")\./(profile/[^"]+\.svg)', readme)))
 # Include known profile assets even if README formatting changes.
 for name in [
     "header.svg", "technology-stack.svg", "arcade-launch.svg", "stats.svg", "streak.svg", "top-languages.svg", "contribution-graph.svg", "trophies.svg",
@@ -22,15 +22,13 @@ for name in [
 def safe_anchor_href(value: str) -> bool:
     """Allow fragment, same-repository relative links, and GitHub web links on <a> only."""
     value = value.strip()
-    if not value:
-        return True
-    if value.startswith("#"):
+    if not value or value.startswith("#"):
         return True
     parsed = urlsplit(value)
     if parsed.scheme or parsed.netloc:
         return parsed.scheme == "https" and parsed.hostname in {"github.com", "www.github.com"} and not parsed.username and not parsed.password
     # Relative links must not escape the repository or use protocol-relative syntax.
-    if value.startswith(("/", "\\\\")) or "\\\\" in value:
+    if value.startswith("/") or chr(92) in value:
         return False
     parts = Path(parsed.path).parts
     return bool(parts) and all(part not in {"", ".", ".."} for part in parts)
@@ -72,5 +70,5 @@ for rel in sorted(set(paths)):
     except ET.ParseError as exc:
         errors.append(f"invalid XML: {rel}: {exc}")
 if errors:
-    raise SystemExit("SVG validation failed:\\n" + "\\n".join(errors))
+    raise SystemExit("SVG validation failed:\n" + "\n".join(errors))
 print(f"Validated {len(set(paths))} profile SVG files.")
